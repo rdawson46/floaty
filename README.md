@@ -8,8 +8,10 @@ A simple, stateful floating terminal manager for Neovim.
 
 - **Persistent Terminals:** Each terminal buffer is kept alive in the background when the window is closed.
 - **Multi-Terminal Support:** Create and manage as many floating terminals as you need.
-- **Terminal Menu:** A built-in menu to quickly select, open, or create new terminals.
-- **Direct Access:** Functions to jump straight to a specific terminal by its index.
+- **Terminal Menu:** An interactive menu to select, open, or rename terminals.
+- **Window Titles:** Terminals display their name directly on the floating window border (requires Neovim 0.9+).
+- **Smart Renaming:** Easily rename terminals; defaults to the last used terminal if no ID is provided.
+- **Minimize/Hide:** Quickly toggle windows off without killing the underlying process.
 
 ## Installation
 
@@ -30,16 +32,17 @@ Using [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ### Open the Terminal Menu
 
-Use the menu to see active terminals or create a new one:
+The menu allows you to open a terminal, create a new one, or rename an existing one:
 
 ```lua
 vim.keymap.set("n", "<leader>tm", function()
     require("floaty").toggle_menu()
 end, { desc = "Toggle Floaty Menu" })
 ```
+
 ### Toggle a Specific Terminal
 
-You can map keys to specific terminal slots (e.g., 1 through 5):
+You can map keys to specific terminal slots:
 
 ```lua
 -- Toggle terminal #1
@@ -48,23 +51,20 @@ vim.keymap.set("n", "<leader>t1", function()
 end, { desc = "Toggle Floaty Terminal 1" })
 ```
 
-### Minimizing Terminals
+### Rename Terminals
 
-Inside any `floaty` terminal window, you can use `<Esc><Esc>` in terminal mode to quickly minimize (hide) the window without closing the terminal process. 
-
-Alternatively, using the same toggle keymap from outside the terminal will also minimize it.
-
-### Convenience Mapping Function
-
-`floaty` provides a helper to quickly set up numbered mappings:
+Rename the **last used** terminal (most common) or a specific ID:
 
 ```lua
-require("floaty").setup_mappings({
-    prefix = "<leader>t",
-    count = 5,
-})
--- This creates <leader>t1, <leader>t2, ..., <leader>t5
+-- Rename the terminal you were just in
+vim.keymap.set("n", "<leader>tr", function()
+    require("floaty").rename()
+end, { desc = "Rename current terminal" })
 ```
+
+### Minimizing Terminals
+
+Inside any `floaty` terminal window, use `<Esc><Esc>` in terminal mode to quickly minimize (hide) the window. The process continues running in the background.
 
 ## Configuration
 
@@ -86,6 +86,7 @@ require("floaty").setup({
 ## API
 
 - `setup(opts)`: Initialize the plugin with options.
-- `toggle(id)`: Toggles the visibility of a terminal with the given ID. If it doesn't exist, it's created.
-- `toggle_menu()`: Opens a `vim.ui.select` menu to choose a terminal.
-- `setup_mappings(opts)`: Helper to generate multiple keybindings.
+- `toggle(id)`: Toggles visibility of a terminal. Defaults to ID `1`.
+- `toggle_menu()`: Opens the interactive selection/management menu.
+- `rename(id)`: Prompts to rename a terminal. If `id` is omitted, targets the last used terminal.
+- `setup_mappings(opts)`: Helper to generate multiple toggle keybindings (e.g., `<leader>t1` to `t5`).
