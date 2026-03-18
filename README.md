@@ -15,39 +15,6 @@ A simple, stateful floating terminal manager for Neovim.
 - **Lualine Integration:** Built-in component to show the number of active terminals.
 - **Fidget Notifications:** Automated notifications via `fidget.nvim` when a hidden terminal task finishes.
 
-## Integrations
-
-### Lualine
-
-To show the number of active terminals in your statusline:
-
-```lua
-require('lualine').setup({
-  sections = {
-    lualine_x = { require('floaty.lualine').active_terminals },
-  }
-})
-```
-
-### Fidget.nvim
-
-If you have [fidget.nvim](https://github.com/j-hui/fidget.nvim) installed, `floaty` will automatically notify you when a terminal command finishes (exit) while the terminal is minimized/hidden. No extra configuration is required.
-
-## Installation
-
-Using [lazy.nvim](https://github.com/folke/lazy.nvim):
-
-```lua
-{
-    "your-username/floaty.nvim",
-    config = function()
-        require("floaty").setup({
-            -- options
-        })
-    end
-}
-```
-
 ## Usage
 
 ### Open the Terminal Menu
